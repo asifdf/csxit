@@ -88,7 +88,7 @@ export async function generateDraftWithGemini(input: DraftPromptInput) {
   const model = process.env.GEMINI_MODEL?.trim() || DEFAULT_GEMINI_MODEL;
 
   try {
-    const response = await withTimeout(
+    const response = (await withTimeout(
       ai.models.generateContent({
         model,
         contents: buildDraftUserPrompt(input),
@@ -97,7 +97,7 @@ export async function generateDraftWithGemini(input: DraftPromptInput) {
           temperature: 0.4,
         },
       })
-    );
+    )) as { text?: string };
 
     const draft = response.text?.trim();
 

@@ -71,14 +71,14 @@ async function generateDraftWithGemini(input) {
     const ai = getGeminiClient();
     const model = process.env.GEMINI_MODEL?.trim() || DEFAULT_GEMINI_MODEL;
     try {
-        const response = await withTimeout(ai.models.generateContent({
+        const response = (await withTimeout(ai.models.generateContent({
             model,
             contents: buildDraftUserPrompt(input),
             config: {
                 systemInstruction: buildDraftSystemPrompt(input),
                 temperature: 0.4,
             },
-        }));
+        })));
         const draft = response.text?.trim();
         if (!draft) {
             throw new GeminiGenerationError("Gemini returned an empty draft.");
